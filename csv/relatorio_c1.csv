@@ -1,0 +1,5 @@
+﻿tipo_cliente;forma_pagamento;qtd_pedidos;faturamento;ticket_medio
+PJ;BOLETO;4;39364.30;9841.08
+PJ;TRANSFERENCIA;2;10317.60;5158.80
+PF;PIX;4;6488.50;1622.13
+PF;CARTAO_CREDITO;2;3554.60;1777.30

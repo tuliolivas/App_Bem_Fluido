@@ -1,0 +1,46 @@
+@startuml
+title Fluxo de Requisição — Exemplo: Pedidos (Leitura vs. Escrita)
+skinparam shadowing false
+skinparam sequenceMessageAlign center
+
+actor "Usuário\n(mariana / pedro)" as User
+participant "Navegador\n(HTML + Bootstrap)" as Browser
+participant "Flask\n(app.py / auth.py)" as Flask
+participant "Blueprint\n(pedidos.py)" as BP
+participant "Camada Dados\n(db.py / erros.py)" as DB
+database "PostgreSQL\n(Bem_Fluido)" as PG
+
+== 1. Consulta de Pedidos (Ambos os perfis) ==
+User -> Browser : Acessa /pedidos
+Browser -> Flask : GET /pedidos (cookie sid)
+Flask -> Flask : sessao_atual() recupera\nusuario, senha e papel
+Flask -> BP : listar()
+BP -> DB : consultar(u, s, "SELECT * FROM vw_painel_pedidos")
+DB -> PG : Conecta como usuário logado\nExecuta SELECT
+PG --> DB : Linhas (DictRow)
+DB --> BP : Lista de pedidos
+BP --> Browser : Renderiza pedidos/lista.html
+
+== 2. Ação de Escrita (Ex: Criar Pedido) ==
+User -> Browser : Envia formulário POST\n(com csrf_token)
+Browser -> Flask : POST /pedidos/novo
+Flask -> Flask : verificar_csrf() e @gerente_obrigatorio
+
+alt Perfil = Estagiário (pedro)
+  Flask --> Browser : Bloqueia (Acesso negado)
+else Perfil = Gerente (mariana)
+  Flask -> BP : novo()
+  BP -> DB : chamar_procedure(u, s, "criar_pedido", args)
+  DB -> PG : CALL criar_pedido(...)
+  alt Regra violada no banco (RAISE EXCEPTION)
+    PG --> DB : Erro psycopg
+    DB -> DB : traduzir_erro(exc)
+    DB --> BP : Mensagem amigável
+    BP --> Browser : Exibe alerta Bootstrap
+  else Sucesso
+    PG --> DB : COMMIT automático
+    DB --> BP : cod_pedido gerado
+    BP --> Browser : Redireciona para /pedidos/<id>
+  end
+end
+@enduml

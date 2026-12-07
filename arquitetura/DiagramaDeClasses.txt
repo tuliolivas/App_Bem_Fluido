@@ -1,0 +1,80 @@
+@startuml
+title Bem Fluído — Arquitetura e Módulos da Aplicação
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam linetype ortho
+skinparam packageStyle rectangle
+
+package "Entrada e Segurança" #F4F7FB {
+  class App <<app.py>> {
+    + before_request()
+    + context_processor()
+    + /login, /logout
+  }
+
+  class Config <<config.py>> {
+    + DB_HOST : str
+    + DB_PORT : str
+    + DB_NAME : str
+    + DB_SCHEMA : str
+  }
+
+  class Auth <<auth.py>> {
+    - _SESSOES : dict
+    + entrar(usuario, senha) : bool
+    + sair() : void
+    + sessao_atual() : dict
+    + verificar_csrf() : void
+    + @login_obrigatorio
+    + @gerente_obrigatorio
+  }
+}
+
+package "Rotas (Blueprints)" #EBF5EE {
+  class PainelBP <<rotas/painel.py>>
+  class ClientesBP <<rotas/clientes.py>>
+  class ProdutosBP <<rotas/produtos.py>>
+  class FornecedoresBP <<rotas/fornecedores.py>>
+  class DepositosBP <<rotas/depositos.py>>
+  class PedidosBP <<rotas/pedidos.py>>
+  class RelatoriosBP <<rotas/relatorios.py>>
+}
+
+package "Camada de Dados" #FFF8EB {
+  class DB <<db.py>> {
+    + get_conexao(usuario, senha)
+    + consultar(u, s, sql, params)
+    + executar(u, s, sql, params)
+    + chamar_procedure(u, s, proc, args)
+  }
+
+  class Erros <<erros.py>> {
+    + traduzir_erro(exc) : str
+  }
+}
+
+database "PostgreSQL\n(Bem_Fluido)" as PG #FDECEC
+
+App --> Auth : valida sessão e CSRF
+App *-- PainelBP
+App *-- ClientesBP
+App *-- ProdutosBP
+App *-- FornecedoresBP
+App *-- DepositosBP
+App *-- PedidosBP
+App *-- RelatoriosBP
+
+PainelBP ..> DB
+ClientesBP ..> DB
+ProdutosBP ..> DB
+FornecedoresBP ..> DB
+DepositosBP ..> DB
+PedidosBP ..> DB
+RelatoriosBP ..> DB
+
+PainelBP ..> Erros
+PedidosBP ..> Erros
+
+DB --> Config : lê parâmetros
+DB --> PG : SQL parametrizado\n(usuário logado)
+@enduml

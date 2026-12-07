@@ -1,0 +1,125 @@
+{% extends "base.html" %}
+{% block title %}{{ fornecedor.razao_social }} - Bem Fluído{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="h4 mb-0">{{ fornecedor.razao_social }}</h1>
+  <div class="d-flex gap-2">
+    {% if usuario_logado.papel == 'gerente' %}
+    <form method="post" action="{{ url_for('fornecedores.remover', cod_fornecedor=fornecedor.cod_fornecedor) }}" class="m-0"
+          onsubmit="return confirm('Confirma a exclusão deste fornecedor?');">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <button type="submit" class="btn btn-outline-danger btn-sm">Excluir Fornecedor</button>
+    </form>
+    {% endif %}
+    <a href="{{ url_for('fornecedores.listar') }}" class="btn btn-outline-secondary btn-sm">Voltar</a>
+  </div>
+</div>
+
+<div class="card shadow-sm mb-4">
+  <div class="card-body">
+    <p class="mb-1"><strong>CNPJ:</strong> {{ fornecedor.cnpj }} | <strong>Telefone:</strong> {{ fornecedor.telefone or '—' }} | <strong>E-mail:</strong> {{ fornecedor.email or '—' }}</p>
+    <p class="mb-0"><strong>Endereço:</strong> {{ fornecedor.rua }}, {{ fornecedor.numero }} — {{ fornecedor.bairro }}, {{ fornecedor.cidade }} (CEP {{ fornecedor.cep }})</p>
+  </div>
+</div>
+
+<div class="row g-4">
+  <div class="col-md-5">
+    <div class="card shadow-sm">
+      <div class="card-header bg-white fw-semibold">Representantes / Contatos</div>
+      <ul class="list-group list-group-flush">
+        {% for ct in contatos %}
+        <li class="list-group-item d-flex justify-content-between align-items-start">
+          <div>
+            <strong>#{{ ct.seq_contato }} {{ ct.nome_representante }}</strong> {% if ct.cargo %}({{ ct.cargo }}){% endif %}<br>
+            <small class="text-muted">{{ ct.telefone or '—' }} | {{ ct.email or '—' }}</small>
+          </div>
+          {% if usuario_logado.papel == 'gerente' %}
+          <form method="post" action="{{ url_for('fornecedores.remover_contato', cod_fornecedor=fornecedor.cod_fornecedor, seq_contato=ct.seq_contato) }}" class="m-0"
+                onsubmit="return confirm('Remover este contato?');">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+            <button type="submit" class="btn btn-sm btn-outline-danger py-0 px-2">×</button>
+          </form>
+          {% endif %}
+        </li>
+        {% else %}
+        <li class="list-group-item text-muted">Nenhum contato registrado.</li>
+        {% endfor %}
+      </ul>
+
+      {% if usuario_logado.papel == 'gerente' %}
+      <div class="card-footer bg-white">
+        <form method="post" action="{{ url_for('fornecedores.adicionar_contato', cod_fornecedor=fornecedor.cod_fornecedor) }}" class="row g-2">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+          <div class="col-6"><input type="text" name="nome_representante" class="form-control form-control-sm" placeholder="Nome *" required></div>
+          <div class="col-6"><input type="text" name="cargo" class="form-control form-control-sm" placeholder="Cargo"></div>
+          <div class="col-6"><input type="text" name="telefone" class="form-control form-control-sm" placeholder="Telefone"></div>
+          <div class="col-6"><input type="email" name="email" class="form-control form-control-sm" placeholder="E-mail"></div>
+          <div class="col-12"><button type="submit" class="btn btn-sm btn-success w-100">Adicionar Contato</button></div>
+        </form>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="col-md-7">
+    <div class="card shadow-sm">
+      <div class="card-header bg-white fw-semibold">Produtos Fornecidos</div>
+      <table class="table table-sm mb-0">
+        <thead class="table-light">
+          <tr>
+            <th>Produto</th>
+            <th>Categoria</th>
+            <th class="text-end">Custo</th>
+            <th class="text-end">Venda Atual</th>
+            {% if usuario_logado.papel == 'gerente' %}<th></th>{% endif %}
+          </tr>
+        </thead>
+        <tbody>
+          {% for p in produtos %}
+          <tr>
+            <td><a href="{{ url_for('produtos.detalhe', cod_produto=p.cod_produto) }}">{{ p.nome }}</a></td>
+            <td>{{ p.categoria }}</td>
+            <td class="text-end">R$ {{ "%.2f"|format(p.preco_custo) }}</td>
+            <td class="text-end">{% if p.preco_venda_atual %}R$ {{ "%.2f"|format(p.preco_venda_atual) }}{% else %}—{% endif %}</td>
+            {% if usuario_logado.papel == 'gerente' %}
+            <td class="text-end">
+              <form method="post" action="{{ url_for('fornecedores.remover_vinculo', cod_fornecedor=fornecedor.cod_fornecedor, cod_produto=p.cod_produto) }}" class="m-0"
+                    onsubmit="return confirm('Desvincular este produto do fornecedor?');">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                <button type="submit" class="btn btn-sm btn-outline-danger py-0 px-2">×</button>
+              </form>
+            </td>
+            {% endif %}
+          </tr>
+          {% else %}
+          <tr><td colspan="5" class="text-muted text-center py-3">Nenhum produto vinculado.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+
+      {% if usuario_logado.papel == 'gerente' and disponiveis %}
+      <div class="card-footer bg-white">
+        <form method="post" action="{{ url_for('fornecedores.vincular_produto', cod_fornecedor=fornecedor.cod_fornecedor) }}" class="row g-2">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+          <div class="col-7">
+            <select name="cod_produto" class="form-select form-select-sm" required>
+              <option value="">Vincular produto...</option>
+              {% for d in disponiveis %}
+              <option value="{{ d.cod_produto }}">{{ d.nome }}{% if d.valor_venda %} (Venda: R$ {{ "%.2f"|format(d.valor_venda) }}){% endif %}</option>
+              {% endfor %}
+            </select>
+          </div>
+          <div class="col-3">
+            <input type="number" step="0.01" min="0.01" name="preco_custo" class="form-control form-control-sm" placeholder="Custo R$" required>
+          </div>
+          <div class="col-2">
+            <button type="submit" class="btn btn-sm btn-success w-100">Vincular</button>
+          </div>
+        </form>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}

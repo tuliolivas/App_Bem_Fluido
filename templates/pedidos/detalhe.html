@@ -1,0 +1,203 @@
+{% extends "base.html" %}
+{% block title %}Pedido #{{ pedido.cod_pedido }} - Bem Fluído{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="h4 mb-0">
+    Pedido #{{ pedido.cod_pedido }}
+    <span class="badge bg-info text-dark">{{ pedido.status_logistico }}</span>
+  </h1>
+  <div class="d-flex gap-2">
+    {% if usuario_logado.papel == 'gerente' and transacoes|length == 0 %}
+    <form method="post" action="{{ url_for('pedidos.remover', cod_pedido=pedido.cod_pedido) }}" class="m-0"
+          onsubmit="return confirm('Confirma a exclusão definitiva deste pedido sem transações?');">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <button type="submit" class="btn btn-outline-danger btn-sm">Excluir Pedido</button>
+    </form>
+    {% endif %}
+    <a href="{{ url_for('pedidos.listar') }}" class="btn btn-outline-secondary btn-sm">Voltar</a>
+  </div>
+</div>
+
+{% if usuario_logado.papel == 'gerente' and (proximos_status or pode_cancelar) %}
+<div class="card shadow-sm border-primary mb-4">
+  <div class="card-body d-flex flex-wrap align-items-center justify-content-between gap-2">
+    <span class="fw-semibold text-primary">Fluxo Logístico do Pedido:</span>
+
+    <div class="d-flex flex-wrap gap-2">
+      {% for st in proximos_status %}
+      <form method="post" action="{{ url_for('pedidos.avancar_status', cod_pedido=pedido.cod_pedido) }}" class="m-0">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <input type="hidden" name="novo_status" value="{{ st }}">
+        <button type="submit" class="btn btn-primary btn-sm">Avançar para {{ st }}</button>
+      </form>
+      {% endfor %}
+
+      {% if pode_cancelar %}
+      <form method="post" action="{{ url_for('pedidos.cancelar', cod_pedido=pedido.cod_pedido) }}" class="m-0"
+            onsubmit="return confirm('Confirma o cancelamento deste pedido? Se houver pagamento aprovado, será registrado um estorno.');">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <button type="submit" class="btn btn-outline-danger btn-sm">Cancelar Pedido</button>
+      </form>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endif %}
+
+<div class="row g-4 mb-4">
+  <div class="col-md-6">
+    <div class="card shadow-sm h-100">
+      <div class="card-header bg-white fw-semibold">Resumo do Pedido</div>
+      <div class="card-body">
+        <p class="mb-1"><strong>Cliente:</strong> <a href="{{ url_for('clientes.detalhe', cod_cliente=pedido.cod_cliente) }}">{{ pedido.nome_cliente }}</a> ({{ pedido.tipo_cliente }})</p>
+        <p class="mb-1"><strong>Data:</strong> {{ pedido.data_solicitacao.strftime('%d/%m/%Y %H:%M') }}</p>
+        <p class="mb-0"><strong>Valor Total:</strong> <span class="fs-5 fw-bold text-primary">R$ {{ "%.2f"|format(pedido.valor_total) }}</span></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-6">
+    <div class="card shadow-sm h-100">
+      <div class="card-header bg-white fw-semibold">Indicadores de Lucro (vw_lucro_pedidos)</div>
+      <div class="card-body">
+        {% if lucro %}
+        <p class="mb-1"><strong>Receita:</strong> R$ {{ "%.2f"|format(lucro.receita) }} | <strong>Custo estimado:</strong> R$ {{ "%.2f"|format(lucro.custo) }}</p>
+        <p class="mb-0"><strong>Lucro:</strong> <span class="fw-bold text-success">R$ {{ "%.2f"|format(lucro.lucro) }}</span> (Margem: {{ lucro.margem_pct }}% | Retorno: {{ lucro.retorno_pct }}%)</p>
+        {% else %}
+        <p class="text-muted mb-0">Sem cálculo de lucro disponível (produto sem fornecedor vinculado).</p>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="card shadow-sm mb-4">
+  <div class="card-header bg-white fw-semibold">Itens do Pedido</div>
+  <div class="table-responsive">
+    <table class="table table-sm align-middle mb-0">
+      <thead class="table-light">
+        <tr>
+          <th>Produto</th>
+          <th>Categoria</th>
+          <th class="text-end">Qtd.</th>
+          <th class="text-end">Preço Unit.</th>
+          <th class="text-end">Subtotal</th>
+          <th class="text-end">Lucro Item</th>
+          {% if usuario_logado.papel == 'gerente' and pode_adicionar_item and itens|length > 1 %}<th></th>{% endif %}
+        </tr>
+      </thead>
+      <tbody>
+        {% for it in itens %}
+        <tr>
+          <td><a href="{{ url_for('produtos.detalhe', cod_produto=it.cod_produto) }}">{{ it.produto }}</a></td>
+          <td>{{ it.categoria }}</td>
+          <td class="text-end">{{ it.qtd_adquirida }}</td>
+          <td class="text-end">R$ {{ "%.2f"|format(it.pr_unitario) }}</td>
+          <td class="text-end fw-semibold">R$ {{ "%.2f"|format(it.subtotal) }}</td>
+          <td class="text-end">{% if it.lucro_item is not none %}R$ {{ "%.2f"|format(it.lucro_item) }}{% else %}—{% endif %}</td>
+          {% if usuario_logado.papel == 'gerente' and pode_adicionar_item and itens|length > 1 %}
+          <td class="text-end">
+            <form method="post" action="{{ url_for('pedidos.remover_item', cod_pedido=pedido.cod_pedido, cod_produto=it.cod_produto) }}" class="m-0"
+                  onsubmit="return confirm('Remover este item do pedido?');">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+              <button type="submit" class="btn btn-sm btn-outline-danger py-0 px-2">×</button>
+            </form>
+          </td>
+          {% endif %}
+        </tr>
+        {% else %}
+        <tr><td colspan="7" class="text-center text-muted py-3">Nenhum item neste pedido.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  {% if usuario_logado.papel == 'gerente' and pode_adicionar_item %}
+  <div class="card-footer bg-white">
+    <form method="post" action="{{ url_for('pedidos.adicionar_item', cod_pedido=pedido.cod_pedido) }}" class="row g-2 align-items-center">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <div class="col-md-7">
+        <select name="cod_produto" class="form-select form-select-sm" required>
+          <option value="">Adicionar produto ao pedido...</option>
+          {% for p in produtos_disponiveis %}
+          <option value="{{ p.cod_produto }}">{{ p.nome }} — R$ {{ "%.2f"|format(p.valor_venda) }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="col-md-2">
+        <input type="number" name="quantidade" min="1" value="1" class="form-control form-control-sm" required>
+      </div>
+      <div class="col-md-3">
+        <button type="submit" class="btn btn-sm btn-success w-100">+ Adicionar Item</button>
+      </div>
+    </form>
+  </div>
+  {% endif %}
+</div>
+
+<div class="card shadow-sm">
+  <div class="card-header bg-white fw-semibold">Histórico de Transações Financeiras</div>
+  <div class="table-responsive">
+    <table class="table table-sm align-middle mb-0">
+      <thead class="table-light">
+        <tr>
+          <th>Transação</th>
+          <th>Data</th>
+          <th>Forma</th>
+          <th class="text-end">Valor</th>
+          <th>Situação</th>
+          {% if usuario_logado.papel == 'gerente' %}<th></th>{% endif %}
+        </tr>
+      </thead>
+      <tbody>
+        {% for t in transacoes %}
+        <tr>
+          <td>#{{ t.num_transacao }}</td>
+          <td>{{ t.data_transacao.strftime('%d/%m/%Y %H:%M') }}</td>
+          <td>{{ t.forma_pagamento }}</td>
+          <td class="text-end">R$ {{ "%.2f"|format(t.valor) }}</td>
+          <td>
+            <span class="badge {% if t.situacao_pagamento == 'APROVADO' %}bg-success{% elif t.situacao_pagamento == 'ESTORNADO' %}bg-warning text-dark{% else %}bg-secondary{% endif %}">
+              {{ t.situacao_pagamento }}
+            </span>
+          </td>
+          {% if usuario_logado.papel == 'gerente' %}
+          <td class="text-end">
+            {% if t.situacao_pagamento in ['PENDENTE', 'RECUSADO'] %}
+            <form method="post" action="{{ url_for('pedidos.remover_transacao', cod_pedido=pedido.cod_pedido, num_transacao=t.num_transacao) }}" class="m-0"
+                  onsubmit="return confirm('Remover esta tentativa de pagamento?');">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+              <button type="submit" class="btn btn-sm btn-outline-danger py-0 px-2">×</button>
+            </form>
+            {% endif %}
+          </td>
+          {% endif %}
+        </tr>
+        {% else %}
+        <tr><td colspan="6" class="text-center text-muted py-3">Nenhuma transação registrada para este pedido.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  {% if usuario_logado.papel == 'gerente' and pode_pagar %}
+  <div class="card-footer bg-white">
+    <form method="post" action="{{ url_for('pedidos.registrar_pagamento', cod_pedido=pedido.cod_pedido) }}" class="row g-2 align-items-center">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <div class="col-md-6">
+        <select name="forma_pagamento" class="form-select form-select-sm" required>
+          <option value="">Selecione a forma de pagamento (R$ {{ "%.2f"|format(pedido.valor_total) }})...</option>
+          {% for valor, rotulo in formas_pagamento %}
+          <option value="{{ valor }}">{{ rotulo }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="col-md-4">
+        <button type="submit" class="btn btn-sm btn-primary w-100">Registrar Pagamento</button>
+      </div>
+    </form>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

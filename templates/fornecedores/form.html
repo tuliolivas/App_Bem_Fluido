@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% block title %}Novo Fornecedor - Bem Fluído{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="h4 mb-0">Cadastrar Fornecedor</h1>
+  <a href="{{ url_for('fornecedores.listar') }}" class="btn btn-outline-secondary btn-sm">Voltar</a>
+</div>
+
+<div class="card shadow-sm">
+  <div class="card-body">
+    <form method="post">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+
+      <div class="row g-3 mb-3">
+        <div class="col-md-8">
+          <label class="form-label">Razão Social *</label>
+          <input type="text" name="razao_social" value="{{ dados.get('razao_social', '') }}" class="form-control" required>
+        </div>
+        <div class="col-md-4">
+          <label class="form-label">CNPJ (14 dígitos) *</label>
+          <input type="text" name="cnpj" value="{{ dados.get('cnpj', '') }}" maxlength="14" class="form-control" placeholder="Somente números" required>
+        </div>
+        <div class="col-md-6">
+          <label class="form-label">Telefone Geral</label>
+          <input type="text" name="telefone" value="{{ dados.get('telefone', '') }}" class="form-control">
+        </div>
+        <div class="col-md-6">
+          <label class="form-label">E-mail Geral</label>
+          <input type="email" name="email" value="{{ dados.get('email', '') }}" class="form-control">
+        </div>
+      </div>
+
+      <h2 class="h6 text-muted border-top pt-3 mb-3">Endereço</h2>
+      <div class="row g-3 mb-3">
+        <div class="col-md-6">
+          <label class="form-label">Rua *</label>
+          <input type="text" name="rua" value="{{ dados.get('rua', '') }}" class="form-control" required>
+        </div>
+        <div class="col-md-2">
+          <label class="form-label">Número *</label>
+          <input type="text" name="numero" value="{{ dados.get('numero', '') }}" class="form-control" required>
+        </div>
+        <div class="col-md-4">
+          <label class="form-label">Bairro *</label>
+          <input type="text" name="bairro" value="{{ dados.get('bairro', '') }}" class="form-control" required>
+        </div>
+        <div class="col-md-8">
+          <label class="form-label">Cidade *</label>
+          <input type="text" name="cidade" value="{{ dados.get('cidade', '') }}" class="form-control" required>
+        </div>
+        <div class="col-md-4">
+          <label class="form-label">CEP (8 dígitos) *</label>
+          <input type="text" name="cep" value="{{ dados.get('cep', '') }}" maxlength="8" class="form-control" required>
+        </div>
+      </div>
+
+      <h2 class="h6 text-muted border-top pt-3 mb-3">Contato Inicial do Representante (opcional)</h2>
+      <div class="row g-3 mb-4">
+        <div class="col-md-4">
+          <label class="form-label">Nome do Representante</label>
+          <input type="text" name="rep_nome" value="{{ dados.get('rep_nome', '') }}" class="form-control">
+        </div>
+        <div class="col-md-2">
+          <label class="form-label">Cargo</label>
+          <input type="text" name="rep_cargo" value="{{ dados.get('rep_cargo', '') }}" class="form-control">
+        </div>
+        <div class="col-md-3">
+          <label class="form-label">Telefone</label>
+          <input type="text" name="rep_telefone" value="{{ dados.get('rep_telefone', '') }}" class="form-control">
+        </div>
+        <div class="col-md-3">
+          <label class="form-label">E-mail</label>
+          <input type="email" name="rep_email" value="{{ dados.get('rep_email', '') }}" class="form-control">
+        </div>
+      </div>
+
+      <button type="submit" class="btn btn-primary">Salvar Fornecedor</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

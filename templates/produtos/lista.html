@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}Produtos - Bem Fluído{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="h4 mb-0">Produtos</h1>
+  {% if usuario_logado.papel == 'gerente' %}
+  <a href="{{ url_for('produtos.novo') }}" class="btn btn-primary btn-sm">+ Novo Produto</a>
+  {% endif %}
+</div>
+
+
+<div class="card shadow-sm">
+  <div class="table-responsive">
+    <table class="table table-hover align-middle mb-0">
+      <thead class="table-light">
+        <tr>
+          <th>Cód.</th>
+          <th>Produto</th>
+          <th>Categoria</th>
+          <th>Fabricante</th>
+          <th class="text-end">Preço Vigente</th>
+          <th class="text-end">Estoque Total</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for p in produtos %}
+        <tr>
+          <td>{{ p.cod_produto }}</td>
+          <td class="fw-semibold">{{ p.nome }}</td>
+          <td>{{ p.categoria }}</td>
+          <td>{{ p.fabricante }}</td>
+          <td class="text-end">{% if p.valor_venda %}R$ {{ "%.2f"|format(p.valor_venda) }}{% else %}<span class="text-muted">Sem preço</span>{% endif %}</td>
+          <td class="text-end">{{ p.estoque_total }} un.</td>
+          <td class="text-end">
+            <a href="{{ url_for('produtos.detalhe', cod_produto=p.cod_produto) }}" class="btn btn-sm btn-outline-primary">Detalhes</a>
+          </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="7" class="text-center text-muted py-4">Nenhum produto cadastrado.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+{% block title %}{{ cliente.nome }} - Bem Fluído{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="h4 mb-0">{{ cliente.nome }} <span class="badge bg-secondary">{{ cliente.tipo }}</span></h1>
+    <div class="d-flex gap-2">
+    {% if usuario_logado.papel == 'gerente' %}
+    <form method="post" action="{{ url_for('clientes.remover', cod_cliente=cliente.cod_cliente) }}" class="m-0"
+          onsubmit="return confirm('Confirma a exclusão deste cliente e de todos os seus dados cadastrais?');">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <button type="submit" class="btn btn-outline-danger btn-sm">Excluir Cliente</button>
+    </form>
+    {% endif %}
+    <a href="{{ url_for('clientes.listar') }}" class="btn btn-outline-secondary btn-sm">Voltar</a>
+  </div>
+</div>
+
+<div class="row g-4 mb-4">
+  <div class="col-md-7">
+    <div class="card shadow-sm h-100">
+      <div class="card-header bg-white fw-semibold">Dados Cadastrais</div>
+      <div class="card-body">
+        <p class="mb-1"><strong>Documento:</strong> {{ cliente.documento }}</p>
+        <p class="mb-1"><strong>E-mail:</strong> {{ cliente.email }}</p>
+        <p class="mb-0"><strong>Endereço:</strong> {{ cliente.rua }}, {{ cliente.numero }} — {{ cliente.bairro }}, {{ cliente.cidade }} (CEP {{ cliente.cep }})</p>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-5">
+    <div class="card shadow-sm h-100">
+      <div class="card-header bg-white fw-semibold">Telefones</div>
+      <ul class="list-group list-group-flush">
+        {% for t in telefones %}
+        <li class="list-group-item d-flex justify-content-between align-items-center">
+          <span>{{ t.telefone }}</span>
+          {% if usuario_logado.papel == 'gerente' %}
+          <form method="post" action="{{ url_for('clientes.remover_telefone', cod_cliente=cliente.cod_cliente) }}" class="m-0"
+                onsubmit="return confirm('Remover este telefone?');">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+            <input type="hidden" name="telefone" value="{{ t.telefone }}">
+            <button type="submit" class="btn btn-sm btn-outline-danger py-0 px-2">×</button>
+          </form>
+          {% endif %}
+        </li>
+        {% else %}
+        <li class="list-group-item text-muted">Nenhum telefone cadastrado.</li>
+        {% endfor %}
+      </ul>
+      {% if usuario_logado.papel == 'gerente' %}
+      <div class="card-footer bg-white">
+        <form method="post" action="{{ url_for('clientes.adicionar_telefone', cod_cliente=cliente.cod_cliente) }}" class="d-flex gap-2">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+          <input type="text" name="telefone" class="form-control form-control-sm" placeholder="Novo telefone..." required>
+          <button type="submit" class="btn btn-sm btn-success">Adicionar</button>
+        </form>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+
+<div class="card shadow-sm">
+  <div class="card-header bg-white fw-semibold">Pedidos do Cliente</div>
+  <div class="table-responsive">
+    <table class="table table-hover mb-0">
+      <thead class="table-light">
+        <tr>
+          <th>Pedido</th>
+          <th>Data</th>
+          <th>Itens</th>
+          <th>Total</th>
+          <th>Status Logístico</th>
+          <th>Pagamento</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for p in pedidos %}
+        <tr>
+          <td>#{{ p.cod_pedido }}</td>
+          <td>{{ p.data_solicitacao.strftime('%d/%m/%Y %H:%M') }}</td>
+          <td>{{ p.qtd_itens }} ({{ p.qtd_unidades }} un.)</td>
+          <td>R$ {{ "%.2f"|format(p.valor_total) }}</td>
+          <td><span class="badge bg-info text-dark">{{ p.status_logistico }}</span></td>
+          <td>{{ p.status_pagamento }}</td>
+          <td class="text-end">
+            <a href="{{ url_for('pedidos.detalhe', cod_pedido=p.cod_pedido) }}" class="btn btn-sm btn-outline-primary">Ver</a>
+          </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="7" class="text-center text-muted py-3">Este cliente ainda não possui pedidos.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block title %}Integridade do Banco - Bem Fluído{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="h4 mb-0">Verificação de Integridade (Script 04 — 2a a 2g)</h1>
+  <a href="{{ url_for('integridade.index') }}" class="btn btn-outline-primary btn-sm">Reexecutar</a>
+</div>
+
+{% if tudo_ok %}
+<div class="alert alert-success shadow-sm">
+  <strong>Banco íntegro!</strong> Todas as 7 verificações (2a a 2g) retornaram zero inconsistências.
+</div>
+{% else %}
+<div class="alert alert-danger shadow-sm">
+  <strong>Atenção!</strong> Uma ou mais verificações encontraram registros inconsistentes abaixo.
+</div>
+{% endif %}
+
+<div class="row g-3">
+  {% for r in resultados %}
+  <div class="col-12">
+    <div class="card shadow-sm border-{{ 'success' if r.ok else 'danger' }}">
+      <div class="card-header bg-white d-flex justify-content-between align-items-center">
+        <div>
+          <span class="badge bg-{{ 'success' if r.ok else 'danger' }} me-2">{{ r.codigo }}</span>
+          <strong>{{ r.titulo }}</strong>
+        </div>
+        <span class="badge bg-{{ 'success' if r.ok else 'danger' }}">
+          {{ 'OK (0 linhas)' if r.ok else (r.linhas|length ~ ' inconsistência(s)') }}
+        </span>
+      </div>
+      <div class="card-body">
+        <p class="small text-muted mb-0">{{ r.descricao }}</p>
+
+        {% if not r.ok %}
+        <div class="table-responsive mt-3">
+          <table class="table table-sm table-bordered mb-0">
+            <thead class="table-danger">
+              <tr>
+                {% for col in r.colunas %}
+                <th>{{ col }}</th>
+                {% endfor %}
+              </tr>
+            </thead>
+            <tbody>
+              {% for linha in r.linhas %}
+              <tr>
+                {% for col in r.colunas %}
+                <td>{{ linha[col] }}</td>
+                {% endfor %}
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

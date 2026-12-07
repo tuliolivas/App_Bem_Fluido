@@ -1,0 +1,146 @@
+{% extends "base.html" %}
+{% block title %}Painel - Bem Fluído{% endblock %}
+
+{% block content %}
+<h1 class="h4 mb-4">Painel Geral</h1>
+
+<div class="row g-3 mb-4">
+  <div class="col-sm-6 col-lg-3">
+    <div class="card shadow-sm border-0">
+      <div class="card-body">
+        <div class="text-muted small">Clientes</div>
+        <div class="h3 mb-0">{{ resumo.total_clientes or 0 }}</div>
+      </div>
+    </div>
+  </div>
+  <div class="col-sm-6 col-lg-3">
+    <div class="card shadow-sm border-0">
+      <div class="card-body">
+        <div class="text-muted small">Produtos</div>
+        <div class="h3 mb-0">{{ resumo.total_produtos or 0 }}</div>
+      </div>
+    </div>
+  </div>
+  <div class="col-sm-6 col-lg-3">
+    <div class="card shadow-sm border-0">
+      <div class="card-body">
+        <div class="text-muted small">Pedidos</div>
+        <div class="h3 mb-0">{{ resumo.total_pedidos or 0 }}</div>
+      </div>
+    </div>
+  </div>
+  <div class="col-sm-6 col-lg-3">
+    <div class="card shadow-sm border-0">
+      <div class="card-body">
+        <div class="text-muted small">Faturamento Aprovado</div>
+        <div class="h3 mb-0 text-success">R$ {{ "%.2f"|format(resumo.faturamento_aprovado or 0) }}</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="row g-4 mb-4">
+  <div class="col-lg-6">
+    <div class="card shadow-sm h-100">
+      <div class="card-header bg-white fw-semibold">Faturamento por Perfil e Pagamento (Consulta C1)</div>
+      <div class="card-body">
+        <canvas id="graficoC1" height="170"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-6">
+    <div class="card shadow-sm h-100">
+      <div class="card-header bg-white fw-semibold">Lucro (R$) e Margem (%) por Categoria (Consulta C6)</div>
+      <div class="card-body">
+        <canvas id="graficoC6" height="170"></canvas>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="row g-4">
+  <div class="col-md-5">
+    <div class="card shadow-sm">
+      <div class="card-header bg-white fw-semibold">Pedidos por Status</div>
+      <div class="card-body p-0">
+        <table class="table table-sm mb-0">
+          <thead class="table-light">
+            <tr><th>Status</th><th class="text-end">Quantidade</th></tr>
+          </thead>
+          <tbody>
+            {% for item in por_status %}
+            <tr>
+              <td>{{ item.status_logistico }}</td>
+              <td class="text-end fw-semibold">{{ item.qtd }}</td>
+            </tr>
+            {% else %}
+            <tr><td colspan="2" class="text-muted text-center py-3">Nenhum pedido registrado.</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-7">
+    <div class="card shadow-sm">
+      <div class="card-header bg-white fw-semibold text-danger">Alerta: Estoque Baixo (&lt; 10 un. — Consulta C8)</div>
+      <div class="card-body p-0">
+        <table class="table table-sm mb-0">
+          <thead class="table-light">
+            <tr><th>Produto</th><th class="text-end">Estoque Total</th></tr>
+          </thead>
+          <tbody>
+            {% for prod in estoque_baixo %}
+            <tr>
+              <td><a href="{{ url_for('produtos.detalhe', cod_produto=prod.cod_produto) }}">{{ prod.nome }}</a></td>
+              <td class="text-end text-danger fw-bold">{{ prod.estoque_total }}</td>
+            </tr>
+            {% else %}
+            <tr><td colspan="2" class="text-muted text-center py-3">Nenhum produto com estoque crítico.</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="{{ url_for('static', filename='js/chart.umd.min.js') }}"></script>
+<script>
+  const dadosC1 = {{ grafico_c1 | tojson }};
+  const dadosC6 = {{ grafico_c6 | tojson }};
+
+  new Chart(document.getElementById('graficoC1'), {
+    type: 'bar',
+    data: {
+      labels: dadosC1.labels,
+      datasets: [{
+        label: 'Faturamento (R$)',
+        data: dadosC1.valores,
+        backgroundColor: '#0d6efd'
+      }]
+    },
+    options: { responsive: true, plugins: { legend: { display: false } } }
+  });
+
+  new Chart(document.getElementById('graficoC6'), {
+    type: 'bar',
+    data: {
+      labels: dadosC6.labels,
+      datasets: [
+        { label: 'Lucro (R$)', data: dadosC6.lucros, backgroundColor: '#198754', yAxisID: 'y' },
+        { label: 'Margem (%)', data: dadosC6.margens, backgroundColor: '#ffc107', yAxisID: 'y1' }
+      ]
+    },
+    options: {
+      responsive: true,
+      scales: {
+        y: { type: 'linear', position: 'left', title: { display: true, text: 'Lucro (R$)' } },
+        y1: { type: 'linear', position: 'right', grid: { drawOnChartArea: false }, title: { display: true, text: 'Margem (%)' } }
+      }
+    }
+  });
+</script>
+{% endblock %}

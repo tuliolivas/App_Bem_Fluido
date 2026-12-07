@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}Fornecedores - Bem Fluído{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="h4 mb-0">Fornecedores</h1>
+  {% if usuario_logado.papel == 'gerente' %}
+  <a href="{{ url_for('fornecedores.novo') }}" class="btn btn-primary btn-sm">+ Novo Fornecedor</a>
+  {% endif %}
+</div>
+
+
+<div class="card shadow-sm">
+  <div class="table-responsive">
+    <table class="table table-hover align-middle mb-0">
+      <thead class="table-light">
+        <tr>
+          <th>Cód.</th>
+          <th>Razão Social</th>
+          <th>CNPJ</th>
+          <th>Cidade</th>
+          <th>Telefone / E-mail</th>
+          <th class="text-center">Contatos</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for f in fornecedores %}
+        <tr>
+          <td>{{ f.cod_fornecedor }}</td>
+          <td class="fw-semibold">{{ f.razao_social }}</td>
+          <td>{{ f.cnpj }}</td>
+          <td>{{ f.cidade }}</td>
+          <td>{{ f.telefone or '—' }} / {{ f.email or '—' }}</td>
+          <td class="text-center">{{ f.qtd_contatos }}</td>
+          <td class="text-end">
+            <a href="{{ url_for('fornecedores.detalhe', cod_fornecedor=f.cod_fornecedor) }}" class="btn btn-sm btn-outline-primary">Detalhes</a>
+          </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="7" class="text-center text-muted py-4">Nenhum fornecedor cadastrado.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

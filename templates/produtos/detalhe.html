@@ -1,0 +1,114 @@
+{% extends "base.html" %}
+{% block title %}{{ produto.nome }} - Bem Fluído{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="h4 mb-0">{{ produto.nome }}</h1>
+    <div class="d-flex gap-2">
+    {% if usuario_logado.papel == 'gerente' %}
+    <form method="post" action="{{ url_for('produtos.remover', cod_produto=produto.cod_produto) }}" class="m-0"
+          onsubmit="return confirm('Confirma a exclusão deste produto?');">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <button type="submit" class="btn btn-outline-danger btn-sm">Excluir Produto</button>
+    </form>
+    {% endif %}
+    <a href="{{ url_for('produtos.listar') }}" class="btn btn-outline-secondary btn-sm">Voltar</a>
+  </div>
+</div>
+
+<div class="card shadow-sm mb-4">
+  <div class="card-body">
+    <p class="mb-1"><strong>Categoria:</strong> {{ produto.categoria }} | <strong>Fabricante:</strong> {{ produto.fabricante }}</p>
+    <p class="mb-1"><strong>Preço vigente:</strong> {% if produto.preco_atual %}R$ {{ "%.2f"|format(produto.preco_atual) }} (desde {{ produto.data_vigencia.strftime('%d/%m/%Y') }}){% else %}Não definido{% endif %}</p>
+    <p class="mb-0"><strong>Descrição técnica:</strong> {{ produto.desc_tecnica or '—' }}</p>
+  </div>
+</div>
+
+<div class="row g-4">
+  <div class="col-md-4">
+    <div class="card shadow-sm">
+      <div class="card-header bg-white fw-semibold">Histórico de Preços</div>
+      <table class="table table-sm mb-0">
+        <thead class="table-light">
+          <tr>
+            <th>Vigência</th>
+            <th class="text-end">Valor</th>
+            {% if usuario_logado.papel == 'gerente' %}<th></th>{% endif %}
+          </tr>
+        </thead>
+        <tbody>
+          {% for h in precos %}
+          <tr>
+            <td>{{ h.data_vigencia.strftime('%d/%m/%Y') }}</td>
+            <td class="text-end">R$ {{ "%.2f"|format(h.valor_venda) }}</td>
+            {% if usuario_logado.papel == 'gerente' %}
+            <td class="text-end">
+              <form method="post" action="{{ url_for('produtos.remover_preco', cod_produto=produto.cod_produto) }}" class="m-0"
+                    onsubmit="return confirm('Remover este registro de preço?');">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                <input type="hidden" name="data_vigencia" value="{{ h.data_vigencia.isoformat() }}">
+                <button type="submit" class="btn btn-sm btn-outline-danger py-0 px-2">×</button>
+              </form>
+            </td>
+            {% endif %}
+          </tr>
+          {% else %}
+          <tr><td colspan="3" class="text-muted text-center py-3">Sem registros.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+            {% if usuario_logado.papel == 'gerente' %}
+      <div class="card-footer bg-white">
+        <form method="post" action="{{ url_for('produtos.adicionar_preco', cod_produto=produto.cod_produto) }}" class="row g-2">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+          <div class="col-6">
+            <input type="date" name="data_vigencia" value="{{ hoje }}" class="form-control form-control-sm" required>
+          </div>
+          <div class="col-6">
+            <input type="number" step="0.01" min="0.01" name="valor_venda" class="form-control form-control-sm" placeholder="Novo R$" required>
+          </div>
+          <div class="col-12">
+            <button type="submit" class="btn btn-sm btn-success w-100">Registrar Preço</button>
+          </div>
+        </form>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="col-md-4">
+    <div class="card shadow-sm">
+      <div class="card-header bg-white fw-semibold">Fornecedores</div>
+      <table class="table table-sm mb-0">
+        <thead class="table-light"><tr><th>Fornecedor</th><th class="text-end">Custo</th></tr></thead>
+        <tbody>
+          {% for f in fornecedores %}
+          <tr>
+            <td><a href="{{ url_for('fornecedores.detalhe', cod_fornecedor=f.cod_fornecedor) }}">{{ f.razao_social }}</a></td>
+            <td class="text-end">R$ {{ "%.2f"|format(f.preco_custo) }}</td>
+          </tr>
+          {% else %}
+          <tr><td colspan="2" class="text-muted text-center py-3">Sem fornecedor vinculado.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="col-md-4">
+    <div class="card shadow-sm">
+      <div class="card-header bg-white fw-semibold">Estoque por Depósito</div>
+      <table class="table table-sm mb-0">
+        <thead class="table-light"><tr><th>Depósito</th><th class="text-end">Qtd.</th></tr></thead>
+        <tbody>
+          {% for e in estoque %}
+          <tr><td>{{ e.deposito }}</td><td class="text-end">{{ e.qtd_estoque }} un.</td></tr>
+          {% else %}
+          <tr><td colspan="2" class="text-muted text-center py-3">Sem estoque registrado.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

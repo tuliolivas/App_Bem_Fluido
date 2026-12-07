@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% block title %}{{ item.codigo }} - {{ item.titulo }}{% endblock %}
+
+{% set ROTULOS = {
+  'cod_cliente': 'Cód. Cliente',
+  'cod_produto': 'Cód. Produto',
+  'cod_pedido': 'Pedido #',
+  'nome': 'Nome / Razão Social',
+  'email': 'E-mail',
+  'categoria': 'Categoria',
+  'fornecedor': 'Fornecedor',
+  'produto': 'Produto',
+  'tipo_cliente': 'Tipo Cliente',
+  'forma_pagamento': 'Forma de Pagamento',
+  'qtd_pedidos': 'Qtd. Pedidos',
+  'unidades': 'Unidades',
+  'estoque_total': 'Estoque Total',
+  'faturamento': 'Faturamento',
+  'ticket_medio': 'Ticket Médio',
+  'valor_venda': 'Preço de Venda',
+  'preco_custo': 'Preço de Custo',
+  'receita': 'Receita',
+  'lucro': 'Lucro',
+  'margem_pct': 'Margem (%)'
+} %}
+
+{% set COLUNAS_MOEDA = ['faturamento', 'ticket_medio', 'valor_venda', 'preco_custo', 'receita', 'lucro'] %}
+{% set COLUNAS_PCT = ['margem_pct'] %}
+{% set COLUNAS_INT = ['qtd_pedidos', 'unidades', 'estoque_total'] %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-2">
+  <h1 class="h4 mb-0"><span class="badge bg-primary me-2">{{ item.codigo }}</span>{{ item.titulo }}</h1>
+  <div class="d-flex gap-2">
+    <a href="{{ url_for('relatorios.exportar_csv', codigo=codigo) }}" class="btn btn-success btn-sm">Exportar CSV</a>
+    <a href="{{ url_for('relatorios.index') }}" class="btn btn-outline-secondary btn-sm">Voltar</a>
+  </div>
+</div>
+
+<p class="text-muted mb-3">{{ item.descricao }}</p>
+
+<div class="card shadow-sm">
+  <div class="table-responsive">
+    <table class="table table-hover table-striped align-middle mb-0">
+      <thead class="table-light">
+        <tr>
+          {% for col in colunas %}
+          <th class="{% if col in COLUNAS_MOEDA or col in COLUNAS_PCT or col in COLUNAS_INT %}text-end{% endif %}">
+            {{ ROTULOS.get(col, col) }}
+          </th>
+          {% endfor %}
+        </tr>
+      </thead>
+      <tbody>
+        {% for linha in linhas %}
+        <tr>
+          {% for col in colunas %}
+            {% if col in COLUNAS_MOEDA %}
+              <td class="text-end fw-semibold">R$ {{ "%.2f"|format(linha[col]) }}</td>
+            {% elif col in COLUNAS_PCT %}
+              <td class="text-end">{{ "%.1f"|format(linha[col]) }}%</td>
+            {% elif col in COLUNAS_INT %}
+              <td class="text-end">{{ linha[col] }}</td>
+            {% elif col == 'cod_pedido' %}
+              <td><a href="{{ url_for('pedidos.detalhe', cod_pedido=linha[col]) }}">#{{ linha[col] }}</a></td>
+            {% else %}
+              <td>{{ linha[col] }}</td>
+            {% endif %}
+          {% endfor %}
+        </tr>
+        {% else %}
+        <tr><td class="text-center text-muted py-4">A consulta não retornou registros no momento.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

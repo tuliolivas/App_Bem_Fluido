@@ -1,0 +1,30 @@
+# Ambientes virtuais Python
+.venv/
+venv/
+env/
+ENV/
+
+# Cache e arquivos compilados do Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+
+# Variáveis de ambiente e segredos locais
+.env
+.env.*
+
+# Logs e arquivos temporários
+*.log
+*.tmp
+
+# Configurações locais de IDEs
+.vscode/
+.idea/
+
+# Arquivos gerados pelo sistema operacional (Windows / macOS / Linux)
+Thumbs.db
+Desktop.ini
+.DS_Store

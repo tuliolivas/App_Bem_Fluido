@@ -1,0 +1,276 @@
+<svg class="dark " xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1385.12 1528.5" width="1385.12" height="1528.5" id="mff33ca__root" data-diagram-type="sequence">
+  <style data-mercat-style="universal">.mercat text{font-family:'Google Sans',Roboto,Arial,sans-serif;fill:var(--m-text);dominant-baseline:central}.mercat .m-node .m-shape{fill:var(--m-node-fill);stroke:var(--m-node-stroke);stroke-width:1.5px}.mercat .m-edge .m-path{fill:none;stroke:var(--m-line);stroke-width:1.5px}.mercat .m-edge--dashed .m-path,.mercat .m-edge--dashed{stroke-dasharray:5 4}.mercat .m-edge-label .m-shape{fill:var(--m-pill-bg);stroke:var(--m-pill-border);stroke-width:1px}.mercat .m-edge-label .m-label{fill:var(--m-text-sec)}.mercat .m-group .m-shape{fill:var(--m-group-fill);stroke:var(--m-group-stroke);stroke-width:1px}.mercat .m-group .m-frame{fill:none;stroke:var(--m-group-stroke);stroke-width:1px}.mercat .m-group .m-label{fill:var(--m-group-text)}.mercat .t-label{font-size:13px;font-weight:500}.mercat .t-edge{font-size:11px;font-weight:400}</style>
+  <style data-mercat-style="theme-light">#mff33ca__root{--m-bg:#ffffff;--m-text:#1f1f1f;--m-text-sec:#797979;--m-line:#545454;--m-node-fill:#f8f9fa;--m-node-stroke:#747775;--m-group-fill:#f8f9fa;--m-group-stroke:#747775;--m-group-hdr:#f4f4f4;--m-group-text:#1f1f1f;--m-pill-bg:#fbfbfb;--m-pill-border:#d7d7d7}</style>
+  <style data-mercat-style="theme-dark">#mff33ca__root.dark{--m-bg:#1f1f1f;--m-text:#e3e3e3;--m-text-sec:#959595;--m-line:#bfbfbf;--m-node-fill:#2d2e30;--m-node-stroke:#8e918f;--m-group-fill:#2d2e30;--m-group-stroke:#8e918f;--m-group-hdr:#292929;--m-group-text:#e3e3e3;--m-pill-bg:#232323;--m-pill-border:#424242}</style>
+  <style data-mercat-style="type">#mff33ca__root .seq-actor-icon-bg{fill:none;stroke:var(--m-line);stroke-width:1.5px}#mff33ca__root .seq-actor-icon-line{fill:none;stroke:var(--m-line);stroke-width:1.5px}#mff33ca__root .seq-lifeline&gt;.m-path{fill:none;stroke:var(--m-line);stroke-width:0.75px;stroke-dasharray:6 4}#mff33ca__root .seq-block-box{fill:none;stroke:var(--m-node-stroke);stroke-width:1.5px}#mff33ca__root .seq-block-badge&gt;.m-shape{fill:var(--m-group-hdr);stroke:var(--m-node-stroke);stroke-width:1.5px}#mff33ca__root .seq-block-badge&gt;.m-label{fill:var(--m-text)}#mff33ca__root .seq-block-guard&gt;.m-label{fill:var(--m-text)}#mff33ca__root .seq-block-divider{fill:none;stroke:var(--m-node-stroke);stroke-width:0.85px;stroke-dasharray:5 3}#mff33ca__root .seq-divider&gt;.m-path{fill:none;stroke:var(--m-line);stroke-width:1px}#mff33ca__root .seq-divider&gt;.m-shape{fill:var(--m-bg);stroke:var(--m-line);stroke-width:1px}</style>
+  <g class="mercat mercat-sequence">
+    <defs>
+      <marker id="mff33ca__mk-arrow" refX="9.45" refY="3.4" markerWidth="10.8" markerHeight="6.8" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+        <path d="M 0 0 L 10.8 3.4 L 0 6.8 Z" class="m-marker" fill="var(--m-line)" stroke="none"/>
+      </marker>
+      <marker id="mff33ca__mk-open-arrow" refX="9.2" refY="3.8" markerWidth="10.8" markerHeight="7.6" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+        <path d="M 0.75 0.75 L 10.43 3.8 L 0.75 6.85" class="m-marker" fill="none" stroke="var(--m-line)" stroke-width="1.25" stroke-linejoin="round" stroke-linecap="round"/>
+      </marker>
+    </defs>
+    <g>
+      <g class="seq-lifeline">
+        <line x1="106.91" y1="109.35" x2="106.91" y2="1419.15" class="m-path"/>
+      </g>
+      <g class="seq-lifeline">
+        <line x1="310.45" y1="70" x2="310.45" y2="1419.15" class="m-path"/>
+      </g>
+      <g class="seq-lifeline">
+        <line x1="514" y1="70" x2="514" y2="1419.15" class="m-path"/>
+      </g>
+      <g class="seq-lifeline">
+        <line x1="734.26" y1="70" x2="734.26" y2="1419.15" class="m-path"/>
+      </g>
+      <g class="seq-lifeline">
+        <line x1="1083.15" y1="70" x2="1083.15" y2="1419.15" class="m-path"/>
+      </g>
+      <g class="seq-lifeline">
+        <line x1="1292.18" y1="70" x2="1292.18" y2="1419.15" class="m-path"/>
+      </g>
+      <g class="m-group seq-block" id="mff33ca__group__alt_5f0" data-role="group">
+        <rect x="256.45" y="1013.05" width="1075.72" height="374.1" rx="2" ry="2" class="m-frame seq-block-box"/>
+        <g class="seq-block-badge">
+          <polygon points="256.45,1013.05 298.45,1013.05 298.45,1027.55 292.95,1033.05 256.45,1033.05" class="m-shape"/>
+          <text x="276.49" y="1023.05" class="m-label t-edge" text-anchor="middle">alt</text>
+        </g>
+        <g class="seq-block-guard">
+          <text x="322.45" y="1023.05" class="m-label t-edge" text-anchor="start">Regra violada no banco (RAISE EXCEPTION)</text>
+        </g>
+        <line x1="256.45" y1="1226.95" x2="1332.18" y2="1226.95" class="m-path seq-block-divider"/>
+        <g class="seq-block-badge">
+          <polygon points="256.45,1226.95 298.45,1226.95 298.45,1241.45 292.95,1246.95 256.45,1246.95" class="m-shape"/>
+          <text x="276.49" y="1236.95" class="m-label t-edge" text-anchor="middle">else</text>
+        </g>
+        <g class="seq-block-guard">
+          <text x="322.45" y="1236.95" class="m-label t-edge" text-anchor="start">Sucesso</text>
+        </g>
+      </g>
+      <g class="m-group seq-block" id="mff33ca__group__alt_5f1" data-role="group">
+        <rect x="246.45" y="767.55" width="1095.72" height="631.6" rx="2" ry="2" class="m-frame seq-block-box"/>
+        <g class="seq-block-badge">
+          <polygon points="246.45,767.55 288.45,767.55 288.45,782.05 282.95,787.55 246.45,787.55" class="m-shape"/>
+          <text x="266.49" y="777.55" class="m-label t-edge" text-anchor="middle">alt</text>
+        </g>
+        <g class="seq-block-guard">
+          <text x="322.45" y="777.55" class="m-label t-edge" text-anchor="start">Perfil = Estagiário (pedro)</text>
+        </g>
+        <line x1="246.45" y1="840.85" x2="1342.18" y2="840.85" class="m-path seq-block-divider"/>
+        <g class="seq-block-badge">
+          <polygon points="246.45,840.85 288.45,840.85 288.45,855.35 282.95,860.85 246.45,860.85" class="m-shape"/>
+          <text x="266.49" y="850.85" class="m-label t-edge" text-anchor="middle">else</text>
+        </g>
+        <g class="seq-block-guard">
+          <text x="322.45" y="850.85" class="m-label t-edge" text-anchor="start">Perfil = Gerente (mariana)</text>
+        </g>
+      </g>
+      <g class="m-node m-edge" id="mff33ca__edge__User__Browser__0" data-role="connector">
+        <path d="M 106.91 178.95 L 310.45 178.95" class="m-path" marker-end="url(#mff33ca__mk-arrow)"/>
+        <g class="m-edge-label">
+          <text x="208.68" y="166.8" class="m-label t-edge" text-anchor="middle">Acessa /pedidos</text>
+        </g>
+      </g>
+      <g class="m-node m-edge" id="mff33ca__edge__Browser__Flask__0" data-role="connector">
+        <path d="M 310.45 222.25 L 514 222.25" class="m-path" marker-end="url(#mff33ca__mk-arrow)"/>
+        <g class="m-edge-label">
+          <text x="412.23" y="210.1" class="m-label t-edge" text-anchor="middle">GET /pedidos (cookie sid)</text>
+        </g>
+      </g>
+      <g class="m-node m-edge" id="mff33ca__edge__Flask__Flask__0" data-role="connector">
+        <path d="M 514 246.25 L 538 246.25 A 6 6 0 0 1 544 252.25 L 544 270.25 A 6 6 0 0 1 538 276.25 L 514 276.25" class="m-path" marker-end="url(#mff33ca__mk-arrow)"/>
+        <g class="m-edge-label">
+          <text x="552" y="261.25" class="m-label t-edge" text-anchor="start"><tspan x="552" dy="-7.15px">sessao_atual() recupera</tspan><tspan x="552" dy="14.3px">usuario, senha e papel</tspan></text>
+        </g>
+      </g>
+      <g class="m-node m-edge" id="mff33ca__edge__Flask__BP__0" data-role="connector">
+        <path d="M 514 319.55 L 734.26 319.55" class="m-path" marker-end="url(#mff33ca__mk-arrow)"/>
+        <g class="m-edge-label">
+          <text x="624.13" y="307.4" class="m-label t-edge" text-anchor="middle">listar()</text>
+        </g>
+      </g>
+      <g class="m-node m-edge" id="mff33ca__edge__BP__DB__0" data-role="connector">
+        <path d="M 734.26 362.85 L 1083.15 362.85" class="m-path" marker-end="url(#mff33ca__mk-arrow)"/>
+        <g class="m-edge-label">
+          <text x="908.7" y="350.7" class="m-label t-edge" text-anchor="middle">consultar(u, s, "SELECT * FROM vw_painel_pedidos")</text>
+        </g>
+      </g>
+      <g class="m-node m-edge" id="mff33ca__edge__DB__PG__0" data-role="connector">
+        <path d="M 1083.15 420.45 L 1292.18 420.45" class="m-path" marker-end="url(#mff33ca__mk-arrow)"/>
+        <g class="m-edge-label">
+          <text x="1187.66" y="401.15" class="m-label t-edge" text-anchor="middle"><tspan x="1187.66" dy="-7.15px">Conecta como usuário logado</tspan><tspan x="1187.66" dy="14.3px">Executa SELECT</tspan></text>
+        </g>
+      </g>
+      <g class="m-node m-edge m-edge--dashed" id="mff33ca__edge__PG__DB__0" data-role="connector">
+        <path d="M 1292.18 463.75 L 1083.15 463.75" class="m-path" marker-end="url(#mff33ca__mk-open-arrow)"/>
+        <g class="m-edge-label">
+          <text x="1187.66" y="451.6" class="m-label t-edge" text-anchor="middle">Linhas (DictRow)</text>
+        </g>
+      </g>
+      <g class="m-node m-edge m-edge--dashed" id="mff33ca__edge__DB__BP__0" data-role="connector">
+        <path d="M 1083.15 507.05 L 734.26 507.05" class="m-path" marker-end="url(#mff33ca__mk-open-arrow)"/>
+        <g class="m-edge-label">
+          <text x="908.7" y="494.9" class="m-label t-edge" text-anchor="middle">Lista de pedidos</text>
+        </g>
+      </g>
+      <g class="m-node m-edge m-edge--dashed" id="mff33ca__edge__BP__Browser__0" data-role="connector">
+        <path d="M 734.26 550.35 L 310.45 550.35" class="m-path" marker-end="url(#mff33ca__mk-open-arrow)"/>
+        <g class="m-edge-label">
+          <text x="624.13" y="538.2" class="m-label t-edge" text-anchor="middle">Renderiza pedidos/lista.html</text>
+        </g>
+      </g>
+      <g class="m-node m-edge" id="mff33ca__edge__User__Browser__1" data-role="connector">
+        <path d="M 106.91 638.25 L 310.45 638.25" class="m-path" marker-end="url(#mff33ca__mk-arrow)"/>
+        <g class="m-edge-label">
+          <text x="208.68" y="618.95" class="m-label t-edge" text-anchor="middle"><tspan x="208.68" dy="-7.15px">Envia formulário POST</tspan><tspan x="208.68" dy="14.3px">(com csrf_token)</tspan></text>
+        </g>
+      </g>
+      <g class="m-node m-edge" id="mff33ca__edge__Browser__Flask__1" data-role="connector">
+        <path d="M 310.45 681.55 L 514 681.55" class="m-path" marker-end="url(#mff33ca__mk-arrow)"/>
+        <g class="m-edge-label">
+          <text x="412.23" y="669.4" class="m-label t-edge" text-anchor="middle">POST /pedidos/novo</text>
+        </g>
+      </g>
+      <g class="m-node m-edge" id="mff33ca__edge__Flask__Flask__1" data-role="connector">
+        <path d="M 514 705.55 L 538 705.55 A 6 6 0 0 1 544 711.55 L 544 729.55 A 6 6 0 0 1 538 735.55 L 514 735.55" class="m-path" marker-end="url(#mff33ca__mk-arrow)"/>
+        <g class="m-edge-label">
+          <text x="552" y="720.55" class="m-label t-edge" text-anchor="start">verificar_csrf() e @gerente_obrigatorio</text>
+        </g>
+      </g>
+      <g class="m-node m-edge m-edge--dashed" id="mff33ca__edge__Flask__Browser__0" data-role="connector">
+        <path d="M 514 820.85 L 310.45 820.85" class="m-path" marker-end="url(#mff33ca__mk-open-arrow)"/>
+        <g class="m-edge-label">
+          <text x="412.23" y="808.7" class="m-label t-edge" text-anchor="middle">Bloqueia (Acesso negado)</text>
+        </g>
+      </g>
+      <g class="m-node m-edge" id="mff33ca__edge__Flask__BP__1" data-role="connector">
+        <path d="M 514 894.45 L 734.26 894.45" class="m-path" marker-end="url(#mff33ca__mk-arrow)"/>
+        <g class="m-edge-label">
+          <text x="624.13" y="882.3" class="m-label t-edge" text-anchor="middle">novo()</text>
+        </g>
+      </g>
+      <g class="m-node m-edge" id="mff33ca__edge__BP__DB__1" data-role="connector">
+        <path d="M 734.26 937.75 L 1083.15 937.75" class="m-path" marker-end="url(#mff33ca__mk-arrow)"/>
+        <g class="m-edge-label">
+          <text x="908.7" y="925.6" class="m-label t-edge" text-anchor="middle">chamar_procedure(u, s, "criar_pedido", args)</text>
+        </g>
+      </g>
+      <g class="m-node m-edge" id="mff33ca__edge__DB__PG__1" data-role="connector">
+        <path d="M 1083.15 981.05 L 1292.18 981.05" class="m-path" marker-end="url(#mff33ca__mk-arrow)"/>
+        <g class="m-edge-label">
+          <text x="1187.66" y="968.9" class="m-label t-edge" text-anchor="middle">CALL criar_pedido(...)</text>
+        </g>
+      </g>
+      <g class="m-node m-edge m-edge--dashed" id="mff33ca__edge__PG__DB__1" data-role="connector">
+        <path d="M 1292.18 1066.35 L 1083.15 1066.35" class="m-path" marker-end="url(#mff33ca__mk-open-arrow)"/>
+        <g class="m-edge-label">
+          <text x="1187.66" y="1054.2" class="m-label t-edge" text-anchor="middle">Erro psycopg</text>
+        </g>
+      </g>
+      <g class="m-node m-edge" id="mff33ca__edge__DB__DB__0" data-role="connector">
+        <path d="M 1083.15 1090.35 L 1107.15 1090.35 A 6 6 0 0 1 1113.15 1096.35 L 1113.15 1114.35 A 6 6 0 0 1 1107.15 1120.35 L 1083.15 1120.35" class="m-path" marker-end="url(#mff33ca__mk-arrow)"/>
+        <g class="m-edge-label">
+          <text x="1121.15" y="1105.35" class="m-label t-edge" text-anchor="start">traduzir_erro(exc)</text>
+        </g>
+      </g>
+      <g class="m-node m-edge m-edge--dashed" id="mff33ca__edge__DB__BP__1" data-role="connector">
+        <path d="M 1083.15 1163.65 L 734.26 1163.65" class="m-path" marker-end="url(#mff33ca__mk-open-arrow)"/>
+        <g class="m-edge-label">
+          <text x="908.7" y="1151.5" class="m-label t-edge" text-anchor="middle">Mensagem amigável</text>
+        </g>
+      </g>
+      <g class="m-node m-edge m-edge--dashed" id="mff33ca__edge__BP__Browser__1" data-role="connector">
+        <path d="M 734.26 1206.95 L 310.45 1206.95" class="m-path" marker-end="url(#mff33ca__mk-open-arrow)"/>
+        <g class="m-edge-label">
+          <text x="624.13" y="1194.8" class="m-label t-edge" text-anchor="middle">Exibe alerta Bootstrap</text>
+        </g>
+      </g>
+      <g class="m-node m-edge m-edge--dashed" id="mff33ca__edge__PG__DB__2" data-role="connector">
+        <path d="M 1292.18 1280.55 L 1083.15 1280.55" class="m-path" marker-end="url(#mff33ca__mk-open-arrow)"/>
+        <g class="m-edge-label">
+          <text x="1187.66" y="1268.4" class="m-label t-edge" text-anchor="middle">COMMIT automático</text>
+        </g>
+      </g>
+      <g class="m-node m-edge m-edge--dashed" id="mff33ca__edge__DB__BP__2" data-role="connector">
+        <path d="M 1083.15 1323.85 L 734.26 1323.85" class="m-path" marker-end="url(#mff33ca__mk-open-arrow)"/>
+        <g class="m-edge-label">
+          <text x="908.7" y="1311.7" class="m-label t-edge" text-anchor="middle">cod_pedido gerado</text>
+        </g>
+      </g>
+      <g class="m-node m-edge m-edge--dashed" id="mff33ca__edge__BP__Browser__2" data-role="connector">
+        <path d="M 734.26 1367.15 L 310.45 1367.15" class="m-path" marker-end="url(#mff33ca__mk-open-arrow)"/>
+        <g class="m-edge-label">
+          <text x="624.13" y="1355" class="m-label t-edge" text-anchor="middle">Redireciona para /pedidos/</text>
+        </g>
+      </g>
+      <g class="seq-divider">
+        <line x1="106.91" y1="142.5" x2="1292.18" y2="142.5" class="m-path"/>
+        <line x1="106.91" y1="146.5" x2="1292.18" y2="146.5" class="m-path"/>
+        <rect x="585.17" y="133.35" width="228.74" height="22.3" rx="4" ry="4" class="m-shape"/>
+        <text x="699.54" y="145.5" class="m-label t-edge" text-anchor="middle">1. Consulta de Pedidos (Ambos os perfis)</text>
+      </g>
+      <g class="seq-divider">
+        <line x1="106.91" y1="575.5" x2="1292.18" y2="575.5" class="m-path"/>
+        <line x1="106.91" y1="579.5" x2="1292.18" y2="579.5" class="m-path"/>
+        <rect x="597.98" y="566.35" width="203.12" height="22.3" rx="4" ry="4" class="m-shape"/>
+        <text x="699.54" y="578.5" class="m-label t-edge" text-anchor="middle">2. Ação de Escrita (Ex: Criar Pedido)</text>
+      </g>
+      <g class="m-node m-node--actor seq-actor" id="mff33ca__node__User" data-role="actor">
+        <circle cx="106.91" cy="50" r="13.5" class="m-shape seq-actor-icon-bg"/>
+        <circle cx="106.91" cy="47" r="4.5" class="m-path seq-actor-icon-line"/>
+        <path d="M 97.35 59.53 C 99.54 57.56, 103.01 56, 106.91 56 C 110.81 56, 114.28 57.56, 116.47 59.53" class="m-path seq-actor-icon-line"/>
+        <text x="106.91" y="92.45" class="m-label t-label" text-anchor="middle"><tspan x="106.91" dy="-8.45px">Usuário</tspan><tspan x="106.91" dy="16.9px">(mariana / pedro)</tspan></text>
+      </g>
+      <g class="m-node m-node--round-rect seq-actor" id="mff33ca__node__Browser" data-role="actor">
+        <rect x="223.82" y="30" width="173.27" height="40" rx="4" ry="4" class="m-shape"/>
+        <text x="310.45" y="50" class="m-label t-label" text-anchor="middle"><tspan x="310.45" dy="-8.45px">Navegador</tspan><tspan x="310.45" dy="16.9px">(HTML + Bootstrap)</tspan></text>
+      </g>
+      <g class="m-node m-node--round-rect seq-actor" id="mff33ca__node__Flask" data-role="actor">
+        <rect x="437.09" y="30" width="153.82" height="40" rx="4" ry="4" class="m-shape"/>
+        <text x="514" y="50" class="m-label t-label" text-anchor="middle"><tspan x="514" dy="-8.45px">Flask</tspan><tspan x="514" dy="16.9px">(app.py / auth.py)</tspan></text>
+      </g>
+      <g class="m-node m-node--round-rect seq-actor" id="mff33ca__node__BP" data-role="actor">
+        <rect x="673.97" y="30" width="120.58" height="40" rx="4" ry="4" class="m-shape"/>
+        <text x="734.26" y="50" class="m-label t-label" text-anchor="middle"><tspan x="734.26" dy="-8.45px">Blueprint</tspan><tspan x="734.26" dy="16.9px">(pedidos.py)</tspan></text>
+      </g>
+      <g class="m-node m-node--round-rect seq-actor" id="mff33ca__node__DB" data-role="actor">
+        <rect x="1005.35" y="30" width="155.59" height="40" rx="4" ry="4" class="m-shape"/>
+        <text x="1083.15" y="50" class="m-label t-label" text-anchor="middle"><tspan x="1083.15" dy="-8.45px">Camada Dados</tspan><tspan x="1083.15" dy="16.9px">(db.py / erros.py)</tspan></text>
+      </g>
+      <g class="m-node m-node--cylinder seq-actor" id="mff33ca__node__PG" data-role="storage">
+        <path d="M 1229.24 36 L 1229.24 64 A 62.94 6 0 0 0 1355.12 64 L 1355.12 36 Z" class="m-shape"/>
+        <ellipse cx="1292.18" cy="36" rx="62.94" ry="6" class="m-shape m-shape-inner"/>
+        <text x="1292.18" y="52" class="m-label t-label" text-anchor="middle"><tspan x="1292.18" dy="-8.45px">PostgreSQL</tspan><tspan x="1292.18" dy="16.9px">(Bem_Fluido)</tspan></text>
+      </g>
+      <g class="m-node m-node--actor seq-actor">
+        <circle cx="106.91" cy="1439.15" r="13.5" class="m-shape seq-actor-icon-bg"/>
+        <circle cx="106.91" cy="1436.15" r="4.5" class="m-path seq-actor-icon-line"/>
+        <path d="M 97.35 1448.68 C 99.54 1446.71, 103.01 1445.15, 106.91 1445.15 C 110.81 1445.15, 114.28 1446.71, 116.47 1448.68" class="m-path seq-actor-icon-line"/>
+        <text x="106.91" y="1481.6" class="m-label t-label" text-anchor="middle"><tspan x="106.91" dy="-8.45px">Usuário</tspan><tspan x="106.91" dy="16.9px">(mariana / pedro)</tspan></text>
+      </g>
+      <g class="m-node m-node--round-rect seq-actor">
+        <rect x="223.82" y="1419.15" width="173.27" height="40" rx="4" ry="4" class="m-shape"/>
+        <text x="310.45" y="1439.15" class="m-label t-label" text-anchor="middle"><tspan x="310.45" dy="-8.45px">Navegador</tspan><tspan x="310.45" dy="16.9px">(HTML + Bootstrap)</tspan></text>
+      </g>
+      <g class="m-node m-node--round-rect seq-actor">
+        <rect x="437.09" y="1419.15" width="153.82" height="40" rx="4" ry="4" class="m-shape"/>
+        <text x="514" y="1439.15" class="m-label t-label" text-anchor="middle"><tspan x="514" dy="-8.45px">Flask</tspan><tspan x="514" dy="16.9px">(app.py / auth.py)</tspan></text>
+      </g>
+      <g class="m-node m-node--round-rect seq-actor">
+        <rect x="673.97" y="1419.15" width="120.58" height="40" rx="4" ry="4" class="m-shape"/>
+        <text x="734.26" y="1439.15" class="m-label t-label" text-anchor="middle"><tspan x="734.26" dy="-8.45px">Blueprint</tspan><tspan x="734.26" dy="16.9px">(pedidos.py)</tspan></text>
+      </g>
+      <g class="m-node m-node--round-rect seq-actor">
+        <rect x="1005.35" y="1419.15" width="155.59" height="40" rx="4" ry="4" class="m-shape"/>
+        <text x="1083.15" y="1439.15" class="m-label t-label" text-anchor="middle"><tspan x="1083.15" dy="-8.45px">Camada Dados</tspan><tspan x="1083.15" dy="16.9px">(db.py / erros.py)</tspan></text>
+      </g>
+      <g class="m-node m-node--cylinder seq-actor">
+        <path d="M 1229.24 1425.15 L 1229.24 1453.15 A 62.94 6 0 0 0 1355.12 1453.15 L 1355.12 1425.15 Z" class="m-shape"/>
+        <ellipse cx="1292.18" cy="1425.15" rx="62.94" ry="6" class="m-shape m-shape-inner"/>
+        <text x="1292.18" y="1441.15" class="m-label t-label" text-anchor="middle"><tspan x="1292.18" dy="-8.45px">PostgreSQL</tspan><tspan x="1292.18" dy="16.9px">(Bem_Fluido)</tspan></text>
+      </g>
+    </g>
+  </g>
+</svg>

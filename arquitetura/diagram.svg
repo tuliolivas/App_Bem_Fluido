@@ -1,0 +1,261 @@
+<svg class="dark " xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1839.58 1005" width="1839.58" height="1005" id="m101f83__root" data-diagram-type="class">
+  <style data-mercat-style="universal">.mercat text{font-family:'Google Sans',Roboto,Arial,sans-serif;fill:var(--m-text);dominant-baseline:central}.mercat .t-code{font-family:'Google Sans Mono','Roboto Mono',monospace}.mercat .m-node .m-shape{fill:var(--m-node-fill);stroke:var(--m-node-stroke);stroke-width:1.5px}.mercat .m-edge .m-path{fill:none;stroke:var(--m-line);stroke-width:1.5px}.mercat .m-edge--dashed .m-path,.mercat .m-edge--dashed{stroke-dasharray:5 4}.mercat .m-edge-label .m-pill-bg,.mercat .m-edge-label .m-shape{fill:var(--m-pill-bg);stroke:var(--m-pill-border);stroke-width:1px}.mercat .m-edge-label .m-label{fill:var(--m-text-sec)}.mercat .m-group .m-shape{fill:var(--m-group-fill);stroke:var(--m-group-stroke);stroke-width:1px}.mercat .m-group .m-header{fill:var(--m-group-hdr)}.mercat .m-group .m-label{fill:var(--m-group-text)}.mercat .t-label-strong{font-size:13px;font-weight:700}.mercat .t-group{font-size:12px;font-weight:600}.mercat .t-edge{font-size:11px;font-weight:400}.mercat .t-code{font-size:11px;font-weight:400}.mercat .t-caption{font-size:10px;font-weight:500}</style>
+  <style data-mercat-style="theme-light">#m101f83__root{--m-text:#1f1f1f;--m-text-sec:#797979;--m-text-muted:#a5a5a5;--m-line:#545454;--m-node-fill:#f8f9fa;--m-node-stroke:#747775;--m-group-fill:#f8f9fa;--m-group-stroke:#747775;--m-group-hdr:#f4f4f4;--m-group-text:#1f1f1f;--m-pill-bg:#fbfbfb;--m-pill-border:#d7d7d7}</style>
+  <style data-mercat-style="theme-dark">#m101f83__root.dark{--m-text:#e3e3e3;--m-text-sec:#959595;--m-text-muted:#6d6d6d;--m-line:#bfbfbf;--m-node-fill:#2d2e30;--m-node-stroke:#8e918f;--m-group-fill:#2d2e30;--m-group-stroke:#8e918f;--m-group-hdr:#292929;--m-group-text:#e3e3e3;--m-pill-bg:#232323;--m-pill-border:#424242}</style>
+  <style data-mercat-style="type">#m101f83__root .m-node&gt;.m-shape{stroke-width:1px}#m101f83__root .m-node .class-header{fill:var(--m-group-hdr);stroke:var(--m-node-stroke);stroke-width:1px}#m101f83__root .m-node .class-divider{fill:none;stroke:var(--m-node-stroke);stroke-width:1px}#m101f83__root .m-node .class-annotation{fill:var(--m-text-muted);font-style:italic}#m101f83__root .m-group&gt;.m-shape{stroke:var(--m-node-stroke);stroke-width:1px}#m101f83__root .m-group&gt;.m-header{fill:var(--m-group-hdr);stroke:var(--m-node-stroke);stroke-width:1px}#m101f83__root .m-group&gt;.m-label{fill:var(--m-text-sec)}</style>
+  <style data-mercat-style="diagram">#m101f83__root .m-rt-fg-text-muted{fill:var(--m-text-muted)}#m101f83__root .m-rt-fg-text-sec{fill:var(--m-text-sec)}</style>
+  <g class="mercat mercat-class" transform="translate(29.26, -35)">
+    <defs>
+      <marker id="m101f83__mk-open-arrow" refX="9.2" refY="3.8" markerWidth="10.8" markerHeight="7.6" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+        <path d="M 0.75 0.75 L 10.43 3.8 L 0.75 6.85" class="m-marker" fill="none" stroke="var(--m-line)" stroke-width="1.25" stroke-linejoin="round" stroke-linecap="round"/>
+      </marker>
+      <marker id="m101f83__mk-diamond" refX="13.45" refY="4.8" markerWidth="14.8" markerHeight="9.6" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+        <path d="M 0 4.8 L 7.4 0 L 14.8 4.8 L 7.4 9.6 Z" class="m-marker" fill="var(--m-line)" stroke="none"/>
+      </marker>
+    </defs>
+    <g class="m-node m-group" id="m101f83__group___22Entrada_20e_20Seguran_c3_a7a_22_20_23F4F7FB" data-role="container">
+      <rect x="50" y="70" width="346.61" height="533" class="m-shape"/>
+      <rect x="50" y="50" width="214.78" height="20" class="m-header"/>
+      <text x="157.39" y="60" class="m-label t-group" text-anchor="middle">"Entrada e Segurança" #F4F7FB</text>
+    </g>
+    <g class="m-node m-group" id="m101f83__group___22Rotas_20_28Blueprints_29_22_20_23EBF5EE" data-role="container">
+      <rect x="635.27" y="439" width="1160.05" height="94" class="m-shape"/>
+      <rect x="635.27" y="419" width="201.71" height="20" class="m-header"/>
+      <text x="736.12" y="429" class="m-label t-group" text-anchor="middle">"Rotas (Blueprints)" #EBF5EE</text>
+    </g>
+    <g class="m-node m-group" id="m101f83__group___22Camada_20de_20Dados_22_20_23FFF8EB" data-role="container">
+      <rect x="50" y="683" width="505.27" height="174" class="m-shape"/>
+      <rect x="50" y="663" width="198.74" height="20" class="m-header"/>
+      <text x="149.37" y="673" class="m-label t-group" text-anchor="middle">"Camada de Dados" #FFF8EB</text>
+    </g>
+    <g class="m-node m-edge" id="m101f83__edge__App__Auth__0" data-role="connector">
+      <path d="M 304.19 219 L 304.19 382.4" class="m-path" marker-end="url(#m101f83__mk-open-arrow)"/>
+    </g>
+    <g class="m-node m-edge" id="m101f83__edge__App__PainelBP__0" data-role="connector">
+      <path d="M 304.19 219 L 304.19 293.5 L 1720.32 293.5 L 1720.32 452.65" class="m-path" marker-end="url(#m101f83__mk-diamond)"/>
+    </g>
+    <g class="m-node m-edge" id="m101f83__edge__App__ClientesBP__0" data-role="connector">
+      <path d="M 304.19 219 L 304.19 389.5 L 710.27 389.5 L 710.27 452.65" class="m-path" marker-end="url(#m101f83__mk-diamond)"/>
+    </g>
+    <g class="m-node m-edge" id="m101f83__edge__App__ProdutosBP__0" data-role="connector">
+      <path d="M 304.19 219 L 304.19 341.5 L 1228.99 341.5 L 1228.99 452.65" class="m-path" marker-end="url(#m101f83__mk-diamond)"/>
+    </g>
+    <g class="m-node m-edge" id="m101f83__edge__App__FornecedoresBP__0" data-role="connector">
+      <path d="M 304.19 219 L 304.19 357.5 L 1052.89 357.5 L 1052.89 452.65" class="m-path" marker-end="url(#m101f83__mk-diamond)"/>
+    </g>
+    <g class="m-node m-edge" id="m101f83__edge__App__DepositosBP__0" data-role="connector">
+      <path d="M 304.19 219 L 304.19 373.5 L 874.96 373.5 L 874.96 452.65" class="m-path" marker-end="url(#m101f83__mk-diamond)"/>
+    </g>
+    <g class="m-node m-edge" id="m101f83__edge__App__PedidosBP__0" data-role="connector">
+      <path d="M 304.19 219 L 304.19 309.5 L 1560.12 309.5 L 1560.12 452.65" class="m-path" marker-end="url(#m101f83__mk-diamond)"/>
+    </g>
+    <g class="m-node m-edge" id="m101f83__edge__App__RelatoriosBP__0" data-role="connector">
+      <path d="M 304.19 219 L 304.19 325.5 L 1395.88 325.5 L 1395.88 452.65" class="m-path" marker-end="url(#m101f83__mk-diamond)"/>
+    </g>
+    <g class="m-node m-edge m-edge--dashed" id="m101f83__edge__PainelBP__DB__0" data-role="connector">
+      <path d="M 1720.32 518 L 1720.32 663 L 287.25 663 L 287.25 696.4" class="m-path" marker-end="url(#m101f83__mk-open-arrow)"/>
+    </g>
+    <g class="m-node m-edge m-edge--dashed" id="m101f83__edge__ClientesBP__DB__0" data-role="connector">
+      <path d="M 710.27 518 L 710.27 604 L 233 604 L 233 696.4" class="m-path" marker-end="url(#m101f83__mk-open-arrow)"/>
+    </g>
+    <g class="m-node m-edge m-edge--dashed" id="m101f83__edge__ProdutosBP__DB__0" data-role="connector">
+      <path d="M 1228.99 518 L 1228.99 633 L 233 633 L 233 696.4" class="m-path" marker-end="url(#m101f83__mk-open-arrow)"/>
+    </g>
+    <g class="m-node m-edge m-edge--dashed" id="m101f83__edge__FornecedoresBP__DB__0" data-role="connector">
+      <path d="M 1052.89 518 L 1052.89 623 L 233 623 L 233 696.4" class="m-path" marker-end="url(#m101f83__mk-open-arrow)"/>
+    </g>
+    <g class="m-node m-edge m-edge--dashed" id="m101f83__edge__DepositosBP__DB__0" data-role="connector">
+      <path d="M 874.96 518 L 874.96 613 L 233 613 L 233 696.4" class="m-path" marker-end="url(#m101f83__mk-open-arrow)"/>
+    </g>
+    <g class="m-node m-edge m-edge--dashed" id="m101f83__edge__PedidosBP__DB__0" data-role="connector">
+      <path d="M 1560.12 518 L 1560.12 653 L 255.5 653 L 255.5 696.4" class="m-path" marker-end="url(#m101f83__mk-open-arrow)"/>
+    </g>
+    <g class="m-node m-edge m-edge--dashed" id="m101f83__edge__RelatoriosBP__DB__0" data-role="connector">
+      <path d="M 1395.88 518 L 1395.88 643 L 233 643 L 233 696.4" class="m-path" marker-end="url(#m101f83__mk-open-arrow)"/>
+    </g>
+    <g class="m-node m-edge m-edge--dashed" id="m101f83__edge__PainelBP__Erros__0" data-role="connector">
+      <path d="M 1720.32 518 L 1720.32 706 L 479.85 706 L 479.85 726.4" class="m-path" marker-end="url(#m101f83__mk-open-arrow)"/>
+    </g>
+    <g class="m-node m-edge m-edge--dashed" id="m101f83__edge__PedidosBP__Erros__0" data-role="connector">
+      <path d="M 1560.12 518 L 1560.12 694 L 419.42 694 L 419.42 726.4" class="m-path" marker-end="url(#m101f83__mk-open-arrow)"/>
+    </g>
+    <g class="m-node m-edge" id="m101f83__edge__DB__Config__0" data-role="connector">
+      <path d="M 65 794 L 30 794 L 30 181 L 63.4 181" class="m-path" marker-end="url(#m101f83__mk-open-arrow)"/>
+    </g>
+    <g class="m-node m-edge" id="m101f83__edge__DB__PG__0" data-role="connector">
+      <path d="M 192 842 L 192 975.4" class="m-path" marker-end="url(#m101f83__mk-open-arrow)"/>
+    </g>
+    <g class="m-node m-node--rect" id="m101f83__node__Config" data-role="vertex">
+      <rect x="65" y="85" width="121.78" height="144" class="m-shape"/>
+      <rect x="65" y="85" width="121.78" height="48" class="m-shape class-header"/>
+      <line x1="65" y1="133" x2="186.78" y2="133" class="class-divider"/>
+      <line x1="65" y1="221" x2="186.78" y2="221" class="class-divider"/>
+      <text x="125.89" y="97" class="m-label class-annotation t-caption" text-anchor="middle">&lt;&lt;config.py&gt;&gt;</text>
+      <text x="125.89" y="115" class="m-label t-label-strong" text-anchor="middle">Config</text>
+      <g class="m-node m-field" id="m101f83__field__Config__DB_5fHOST" data-role="member">
+        <text x="73" y="147" class="m-label t-code" text-anchor="start"><tspan class="m-rt-fg-text-muted">+ </tspan><tspan>DB_HOST</tspan><tspan class="m-rt-fg-text-muted">: </tspan><tspan class="m-rt-fg-text-sec">str</tspan></text>
+      </g>
+      <g class="m-node m-field" id="m101f83__field__Config__DB_5fPORT" data-role="member">
+        <text x="73" y="167" class="m-label t-code" text-anchor="start"><tspan class="m-rt-fg-text-muted">+ </tspan><tspan>DB_PORT</tspan><tspan class="m-rt-fg-text-muted">: </tspan><tspan class="m-rt-fg-text-sec">str</tspan></text>
+      </g>
+      <g class="m-node m-field" id="m101f83__field__Config__DB_5fNAME" data-role="member">
+        <text x="73" y="187" class="m-label t-code" text-anchor="start"><tspan class="m-rt-fg-text-muted">+ </tspan><tspan>DB_NAME</tspan><tspan class="m-rt-fg-text-muted">: </tspan><tspan class="m-rt-fg-text-sec">str</tspan></text>
+      </g>
+      <g class="m-node m-field" id="m101f83__field__Config__DB_5fSCHEMA" data-role="member">
+        <text x="73" y="207" class="m-label t-code" text-anchor="start"><tspan class="m-rt-fg-text-muted">+ </tspan><tspan>DB_SCHEMA</tspan><tspan class="m-rt-fg-text-muted">: </tspan><tspan class="m-rt-fg-text-sec">str</tspan></text>
+      </g>
+    </g>
+    <g class="m-node m-node--rect" id="m101f83__node__App" data-role="vertex">
+      <rect x="226.78" y="95" width="154.83" height="124" class="m-shape"/>
+      <rect x="226.78" y="95" width="154.83" height="48" class="m-shape class-header"/>
+      <line x1="226.78" y1="143" x2="381.61" y2="143" class="class-divider"/>
+      <line x1="226.78" y1="171" x2="381.61" y2="171" class="class-divider"/>
+      <text x="304.19" y="107" class="m-label class-annotation t-caption" text-anchor="middle">&lt;&lt;app.py&gt;&gt;</text>
+      <text x="304.19" y="125" class="m-label t-label-strong" text-anchor="middle">App</text>
+      <g class="m-node m-field" id="m101f83__field__App___2flogin_2c_20_2flogout" data-role="member">
+        <text x="234.78" y="157" class="m-label t-code" text-anchor="start"><tspan class="m-rt-fg-text-muted">+ </tspan><tspan>/login, /logout</tspan></text>
+      </g>
+      <g class="m-node m-field" id="m101f83__field__App__before_5frequest_28_29" data-role="member">
+        <text x="234.78" y="185" class="m-label t-code" text-anchor="start"><tspan class="m-rt-fg-text-muted">+ </tspan><tspan>before_request()</tspan></text>
+      </g>
+      <g class="m-node m-field" id="m101f83__field__App__context_5fprocessor_28_29" data-role="member">
+        <text x="234.78" y="205" class="m-label t-code" text-anchor="start"><tspan class="m-rt-fg-text-muted">+ </tspan><tspan>context_processor()</tspan></text>
+      </g>
+    </g>
+    <g class="m-node m-node--rect" id="m101f83__node__Auth" data-role="vertex">
+      <rect x="116.14" y="384" width="214.33" height="204" class="m-shape"/>
+      <rect x="116.14" y="384" width="214.33" height="48" class="m-shape class-header"/>
+      <line x1="116.14" y1="432" x2="330.47" y2="432" class="class-divider"/>
+      <line x1="116.14" y1="500" x2="330.47" y2="500" class="class-divider"/>
+      <text x="223.3" y="396" class="m-label class-annotation t-caption" text-anchor="middle">&lt;&lt;auth.py&gt;&gt;</text>
+      <text x="223.3" y="414" class="m-label t-label-strong" text-anchor="middle">Auth</text>
+      <g class="m-node m-field" id="m101f83__field__Auth___5fSESSOES" data-role="member">
+        <text x="124.14" y="446" class="m-label t-code" text-anchor="start"><tspan class="m-rt-fg-text-muted">- </tspan><tspan>_SESSOES</tspan><tspan class="m-rt-fg-text-muted">: </tspan><tspan class="m-rt-fg-text-sec">dict</tspan></text>
+      </g>
+      <g class="m-node m-field" id="m101f83__field__Auth___40login_5fobrigatorio" data-role="member">
+        <text x="124.14" y="466" class="m-label t-code" text-anchor="start"><tspan class="m-rt-fg-text-muted">+ </tspan><tspan>@login_obrigatorio</tspan></text>
+      </g>
+      <g class="m-node m-field" id="m101f83__field__Auth___40gerente_5fobrigatorio" data-role="member">
+        <text x="124.14" y="486" class="m-label t-code" text-anchor="start"><tspan class="m-rt-fg-text-muted">+ </tspan><tspan>@gerente_obrigatorio</tspan></text>
+      </g>
+      <g class="m-node m-field" id="m101f83__field__Auth__entrar_28_29" data-role="member">
+        <text x="124.14" y="514" class="m-label t-code" text-anchor="start"><tspan class="m-rt-fg-text-muted">+ </tspan><tspan>entrar(usuario, senha)</tspan><tspan class="m-rt-fg-text-muted">: </tspan><tspan class="m-rt-fg-text-sec">bool</tspan></text>
+      </g>
+      <g class="m-node m-field" id="m101f83__field__Auth__sair_28_29" data-role="member">
+        <text x="124.14" y="534" class="m-label t-code" text-anchor="start"><tspan class="m-rt-fg-text-muted">+ </tspan><tspan>sair()</tspan><tspan class="m-rt-fg-text-muted">: </tspan><tspan class="m-rt-fg-text-sec">void</tspan></text>
+      </g>
+      <g class="m-node m-field" id="m101f83__field__Auth__sessao_5fatual_28_29" data-role="member">
+        <text x="124.14" y="554" class="m-label t-code" text-anchor="start"><tspan class="m-rt-fg-text-muted">+ </tspan><tspan>sessao_atual()</tspan><tspan class="m-rt-fg-text-muted">: </tspan><tspan class="m-rt-fg-text-sec">dict</tspan></text>
+      </g>
+      <g class="m-node m-field" id="m101f83__field__Auth__verificar_5fcsrf_28_29" data-role="member">
+        <text x="124.14" y="574" class="m-label t-code" text-anchor="start"><tspan class="m-rt-fg-text-muted">+ </tspan><tspan>verificar_csrf()</tspan><tspan class="m-rt-fg-text-muted">: </tspan><tspan class="m-rt-fg-text-sec">void</tspan></text>
+      </g>
+    </g>
+    <g class="m-node m-node--rect" id="m101f83__node__ClientesBP" data-role="vertex">
+      <rect x="650.27" y="454" width="120" height="64" class="m-shape"/>
+      <rect x="650.27" y="454" width="120" height="48" class="m-shape class-header"/>
+      <line x1="650.27" y1="502" x2="770.27" y2="502" class="class-divider"/>
+      <line x1="650.27" y1="510" x2="770.27" y2="510" class="class-divider"/>
+      <text x="710.27" y="466" class="m-label class-annotation t-caption" text-anchor="middle">&lt;&lt;rotas/clientes.py&gt;&gt;</text>
+      <text x="710.27" y="484" class="m-label t-label-strong" text-anchor="middle">ClientesBP</text>
+    </g>
+    <g class="m-node m-node--rect" id="m101f83__node__DepositosBP" data-role="vertex">
+      <rect x="810.27" y="454" width="129.38" height="64" class="m-shape"/>
+      <rect x="810.27" y="454" width="129.38" height="48" class="m-shape class-header"/>
+      <line x1="810.27" y1="502" x2="939.65" y2="502" class="class-divider"/>
+      <line x1="810.27" y1="510" x2="939.65" y2="510" class="class-divider"/>
+      <text x="874.96" y="466" class="m-label class-annotation t-caption" text-anchor="middle">&lt;&lt;rotas/depositos.py&gt;&gt;</text>
+      <text x="874.96" y="484" class="m-label t-label-strong" text-anchor="middle">DepositosBP</text>
+    </g>
+    <g class="m-node m-node--rect" id="m101f83__node__FornecedoresBP" data-role="vertex">
+      <rect x="979.65" y="454" width="146.48" height="64" class="m-shape"/>
+      <rect x="979.65" y="454" width="146.48" height="48" class="m-shape class-header"/>
+      <line x1="979.65" y1="502" x2="1126.13" y2="502" class="class-divider"/>
+      <line x1="979.65" y1="510" x2="1126.13" y2="510" class="class-divider"/>
+      <text x="1052.89" y="466" class="m-label class-annotation t-caption" text-anchor="middle">&lt;&lt;rotas/fornecedores.py&gt;&gt;</text>
+      <text x="1052.89" y="484" class="m-label t-label-strong" text-anchor="middle">FornecedoresBP</text>
+    </g>
+    <g class="m-node m-node--rect" id="m101f83__node__ProdutosBP" data-role="vertex">
+      <rect x="1166.13" y="454" width="125.71" height="64" class="m-shape"/>
+      <rect x="1166.13" y="454" width="125.71" height="48" class="m-shape class-header"/>
+      <line x1="1166.13" y1="502" x2="1291.84" y2="502" class="class-divider"/>
+      <line x1="1166.13" y1="510" x2="1291.84" y2="510" class="class-divider"/>
+      <text x="1228.99" y="466" class="m-label class-annotation t-caption" text-anchor="middle">&lt;&lt;rotas/produtos.py&gt;&gt;</text>
+      <text x="1228.99" y="484" class="m-label t-label-strong" text-anchor="middle">ProdutosBP</text>
+    </g>
+    <g class="m-node m-node--rect" id="m101f83__node__RelatoriosBP" data-role="vertex">
+      <rect x="1331.84" y="454" width="128.08" height="64" class="m-shape"/>
+      <rect x="1331.84" y="454" width="128.08" height="48" class="m-shape class-header"/>
+      <line x1="1331.84" y1="502" x2="1459.92" y2="502" class="class-divider"/>
+      <line x1="1331.84" y1="510" x2="1459.92" y2="510" class="class-divider"/>
+      <text x="1395.88" y="466" class="m-label class-annotation t-caption" text-anchor="middle">&lt;&lt;rotas/relatorios.py&gt;&gt;</text>
+      <text x="1395.88" y="484" class="m-label t-label-strong" text-anchor="middle">RelatoriosBP</text>
+    </g>
+    <g class="m-node m-node--rect" id="m101f83__node__PedidosBP" data-role="vertex">
+      <rect x="1499.92" y="454" width="120.4" height="64" class="m-shape"/>
+      <rect x="1499.92" y="454" width="120.4" height="48" class="m-shape class-header"/>
+      <line x1="1499.92" y1="502" x2="1620.32" y2="502" class="class-divider"/>
+      <line x1="1499.92" y1="510" x2="1620.32" y2="510" class="class-divider"/>
+      <text x="1560.12" y="466" class="m-label class-annotation t-caption" text-anchor="middle">&lt;&lt;rotas/pedidos.py&gt;&gt;</text>
+      <text x="1560.12" y="484" class="m-label t-label-strong" text-anchor="middle">PedidosBP</text>
+    </g>
+    <g class="m-node m-node--rect" id="m101f83__node__PainelBP" data-role="vertex">
+      <rect x="1660.32" y="454" width="120" height="64" class="m-shape"/>
+      <rect x="1660.32" y="454" width="120" height="48" class="m-shape class-header"/>
+      <line x1="1660.32" y1="502" x2="1780.32" y2="502" class="class-divider"/>
+      <line x1="1660.32" y1="510" x2="1780.32" y2="510" class="class-divider"/>
+      <text x="1720.32" y="466" class="m-label class-annotation t-caption" text-anchor="middle">&lt;&lt;rotas/painel.py&gt;&gt;</text>
+      <text x="1720.32" y="484" class="m-label t-label-strong" text-anchor="middle">PainelBP</text>
+    </g>
+    <g class="m-node m-node--rect" id="m101f83__node__DB" data-role="vertex">
+      <rect x="65" y="698" width="254" height="144" class="m-shape"/>
+      <rect x="65" y="698" width="254" height="48" class="m-shape class-header"/>
+      <line x1="65" y1="746" x2="319" y2="746" class="class-divider"/>
+      <line x1="65" y1="754" x2="319" y2="754" class="class-divider"/>
+      <text x="192" y="710" class="m-label class-annotation t-caption" text-anchor="middle">&lt;&lt;db.py&gt;&gt;</text>
+      <text x="192" y="728" class="m-label t-label-strong" text-anchor="middle">DB</text>
+      <g class="m-node m-field" id="m101f83__field__DB__get_5fconexao_28_29" data-role="member">
+        <text x="73" y="768" class="m-label t-code" text-anchor="start"><tspan class="m-rt-fg-text-muted">+ </tspan><tspan>get_conexao(usuario, senha)</tspan></text>
+      </g>
+      <g class="m-node m-field" id="m101f83__field__DB__consultar_28_29" data-role="member">
+        <text x="73" y="788" class="m-label t-code" text-anchor="start"><tspan class="m-rt-fg-text-muted">+ </tspan><tspan>consultar(u, s, sql, params)</tspan></text>
+      </g>
+      <g class="m-node m-field" id="m101f83__field__DB__executar_28_29" data-role="member">
+        <text x="73" y="808" class="m-label t-code" text-anchor="start"><tspan class="m-rt-fg-text-muted">+ </tspan><tspan>executar(u, s, sql, params)</tspan></text>
+      </g>
+      <g class="m-node m-field" id="m101f83__field__DB__chamar_5fprocedure_28_29" data-role="member">
+        <text x="73" y="828" class="m-label t-code" text-anchor="start"><tspan class="m-rt-fg-text-muted">+ </tspan><tspan>chamar_procedure(u, s, proc, args)</tspan></text>
+      </g>
+    </g>
+    <g class="m-node m-node--rect" id="m101f83__node__Erros" data-role="vertex">
+      <rect x="359" y="728" width="181.27" height="84" class="m-shape"/>
+      <rect x="359" y="728" width="181.27" height="48" class="m-shape class-header"/>
+      <line x1="359" y1="776" x2="540.27" y2="776" class="class-divider"/>
+      <line x1="359" y1="784" x2="540.27" y2="784" class="class-divider"/>
+      <text x="449.63" y="740" class="m-label class-annotation t-caption" text-anchor="middle">&lt;&lt;erros.py&gt;&gt;</text>
+      <text x="449.63" y="758" class="m-label t-label-strong" text-anchor="middle">Erros</text>
+      <g class="m-node m-field" id="m101f83__field__Erros__traduzir_5ferro_28_29" data-role="member">
+        <text x="367" y="798" class="m-label t-code" text-anchor="start"><tspan class="m-rt-fg-text-muted">+ </tspan><tspan>traduzir_erro(exc)</tspan><tspan class="m-rt-fg-text-muted">: </tspan><tspan class="m-rt-fg-text-sec">str</tspan></text>
+      </g>
+    </g>
+    <g class="m-node m-node--rect" id="m101f83__node__PG" data-role="vertex">
+      <rect x="132" y="977" width="120" height="48" class="m-shape"/>
+      <rect x="132" y="977" width="120" height="32" class="m-shape class-header"/>
+      <line x1="132" y1="1009" x2="252" y2="1009" class="class-divider"/>
+      <line x1="132" y1="1017" x2="252" y2="1017" class="class-divider"/>
+      <text x="192" y="993" class="m-label t-label-strong" text-anchor="middle">PG</text>
+    </g>
+    <g class="m-edge-label">
+      <rect x="244.54" y="357.7" width="119.31" height="22.3" rx="11.15" ry="11.15" class="m-pill-bg"/>
+      <text x="304.19" y="368.85" class="m-label t-edge" text-anchor="middle">valida sessão e CSRF</text>
+    </g>
+    <g class="m-edge-label">
+      <rect x="-9.55" y="606.7" width="79.1" height="22.3" rx="11.15" ry="11.15" class="m-pill-bg"/>
+      <text x="30" y="617.85" class="m-label t-edge" text-anchor="middle">lê parâmetros</text>
+    </g>
+    <g class="m-edge-label">
+      <rect x="137.99" y="891.2" width="108.01" height="36.6" rx="2" ry="2" class="m-pill-bg"/>
+      <text x="192" y="909.5" class="m-label t-edge" text-anchor="middle"><tspan x="192" dy="-7.15px">SQL parametrizado</tspan><tspan x="192" dy="14.3px">(usuário logado)</tspan></text>
+    </g>
+  </g>
+</svg>
